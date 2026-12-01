@@ -24,7 +24,7 @@ The vault is markdown files on disk, versioned with a local Git repository. Clau
 
 1. Drop raw content into `inbox/` — a `.sql`, a `.py`, an architecture decision, meeting notes
 2. Run `/nebula-process` and Claude turns it into a structured note with metadata, a summary, and links to related notes
-3. Audit pending stars with `/formacion`, then approve with `/aprobar` (moves `phase: formation` → `phase: active` and makes a local commit)
+3. Audit pending stars with `/formacion`, then approve with `/aprobar` (moves `phase: formation` → `phase: active`; versioning is a separate, batched step)
 4. The note lives in `stars/`, appears in the right constellations, and any team member — or Claude in any future conversation — can find it
 
 **Got existing knowledge to migrate?** Run `/big-bang`: drop your content into `inbox/` in batches, Claude processes it in bulk under your supervision, and within a few hours your vault is populated.
@@ -101,10 +101,11 @@ nebula → formation → active → dying → dead
 | --- | --- |
 | `/nebula-process` | Processes the inbox: classifies, enriches, normalizes terms with the glossary, and reports supernova candidates |
 | `/formacion` | Read-only audit of stars in `formation`: importance, grounding signals, and quality gate before approval |
-| `/aprobar` | Approves a star (`formation` → `active`) and records it with a local commit after confirmation |
+| `/aprobar` | Approves a star (`formation` → `active`). Does not commit: versioning is done in batches when you ask |
 | `/read-ai-sync` | Pulls new Read.ai meetings: archives the original in `archive/` and creates the `meeting` star (idempotent by `fuente_id`) |
-| `/supernova` | Re-enriches an active star that has been modified |
-| `/dark-matter` | Health check: detects orphans, duplicates, missing links |
+| `/supernova` | Corrects an active star when newer evidence contradicts it, and records the change in its `## Historial` |
+| `/dark-matter` | Health check: orphans, duplicates, missing links, stale stars (anchored repo changed, newer evidence) and meetings that landed nowhere |
+| `/auditoria-conocimiento` | Knowledge audit: classifies every claim by its evidence and adversarially verifies contradictions and obsolescence. Read-only |
 | `/fusion` | Merges duplicate or partial stars into one |
 | `/big-bang` | Supervised bulk migration from external sources |
 
@@ -118,7 +119,11 @@ Commits are local only. Claude never runs `push`, `pull`, `fetch`, or any comman
 [fix] correction of broken links or incorrect frontmatter
 [fusion] result of a star merge
 [big-bang] bulk ingestion from an external source
+[audit] results of a knowledge audit
+[rules] changes to rules, commands or templates
 ```
+
+Commit messages explain **why** a change was made, not only what changed.
 
 ## Folder Structure
 
@@ -174,7 +179,17 @@ nova-vault/
 * **Phase 2 — Claude Commands** ✅ Populate and maintain the vault without MCP
 * **Phase 3 — Big Bang** ✅ Migrate existing knowledge
 * **Phase 4 — The Telescope** (in progress) MCP server with hybrid search
-* **Phase 5 — Expansion** Full team, multiple clusters
+* **Phase 5 — Expansion** Multiple points of view (clusters), converging personal POVs
+
+## Lessons From Real Use
+
+After about a year of daily use, a structural audit and a knowledge audit of a real vault (303 knowledge stars, 2,838 claims) reshaped the rules. See [`docs/decisiones/adr-0001-reglas-por-uso-real.md`](docs/decisiones/adr-0001-reglas-por-uso-real.md).
+
+* **Validity is the real risk, not assumptions.** 1 in 5 claims was obsolete or contradicted; only 4% were assumptions.
+* **Copied code goes stale.** Code, SQL and pipeline stars drifted the most (13% to 17% obsolete). They now anchor to the repo (`repo`, `ruta`, `commit`) and document the why.
+* **Cite the source.** 17% of claims had no source. Figures, rules, decisions and roles now carry one, or are written as "to be confirmed".
+* **Verify before correcting.** An adversarial verifier rejected 1 in 4 audit findings.
+* **Drop rules nobody uses.** Star limits per constellation, mandatory owner, wormholes and fusion were removed or paused; the cluster field now means *whose point of view* a star holds.
 
 ---
 
