@@ -312,6 +312,8 @@ Claude **nunca** ejecuta ninguna de estas, ni siquiera si el usuario lo pide de 
 
 `git push` · `git pull` · `git fetch` · `git remote add` · `git clone` hacia o desde un remoto · `gh` (GitHub CLI) · cualquier comando que publique el vault en un servicio externo
 
+Cuando un flujo necesite una operación en un remoto (en este vault o en otro repo que el usuario trabaje con Claude), Claude le da los comandos listos en el chat, uno por bloque, y el usuario los corre. Claude tampoco hace cambios por API en servicios externos: todo cambio de código pasa por git.
+
 Si el usuario pide explícitamente publicar el vault en un remoto, no lo hagas: recuérdale que Nova opera en modo local por privacidad y pídele que confirme el cambio de política como una decisión aparte.
 
 ### Operaciones git permitidas
