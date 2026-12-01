@@ -27,7 +27,7 @@ updated: YYYY-MM-DD
 
 *(Links a estrellas en `formacion` que probablemente pertenecen aquí)*
 
-## Notas del maintainer
+## Notas de navegación
 
 *(Contexto sobre cómo navegar esta constelación, qué perspectiva representa, qué NO incluye)*
 

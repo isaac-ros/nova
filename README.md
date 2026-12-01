@@ -12,9 +12,9 @@
 
 ## TL;DR
 
-Your team's knowledge is scattered: 10 GitHub projects, scripts in shared folders, decisions living in one person's head, outdated documentation in wikis nobody reads. Every developer works with their own context — no visibility into others' decisions, no way to know what already exists, repeating work or contradicting what someone already solved.
+Your knowledge is scattered: 10 GitHub projects, scripts in shared folders, decisions living in one person's head, outdated documentation in wikis nobody reads. Every developer works with their own context — no visibility into others' decisions, no way to know what already exists, repeating work or contradicting what someone already solved.
 
-**Nova is a single source of truth for your team's knowledge, designed to be consumed by LLMs.**
+**Nova is your point of view on your work, kept as evidence-backed notes that your agents can use as context.** It starts personal: one person's verified knowledge. Teams can later bring several points of view together (one cluster per person) without mixing who said what.
 
 Architecture decisions get written down, documented queries prevent redoing what already exists, and whenever you ask Claude something, Claude responds with the actual knowledge accumulated in the vault — not generic assumptions.
 
@@ -25,7 +25,7 @@ The vault is markdown files on disk, versioned with a local Git repository. Clau
 1. Drop raw content into `inbox/` — a `.sql`, a `.py`, an architecture decision, meeting notes
 2. Run `/nebula-process` and Claude turns it into a structured note with metadata, a summary, and links to related notes
 3. Audit pending stars with `/formacion`, then approve with `/aprobar` (moves `phase: formation` → `phase: active`; versioning is a separate, batched step)
-4. The note lives in `stars/`, appears in the right constellations, and any team member — or Claude in any future conversation — can find it
+4. The note lives in `stars/`, appears in the right constellations, and you — or Claude in any future conversation — can find it
 
 **Got existing knowledge to migrate?** Run `/big-bang`: drop your content into `inbox/` in batches, Claude processes it in bulk under your supervision, and within a few hours your vault is populated.
 
@@ -132,27 +132,29 @@ nova-vault/
 ├── CLAUDE.md              # System rules for Claude Code
 ├── nova.config.yaml       # Vault configuration (edit on install)
 ├── glosario.md            # Transcription fixes and aliases (used by /nebula-process and /dark-matter)
-├── .env.example           # Environment variables (copy to .env with your keys)
+├── .env.example           # Settings for the future MCP server (Phase 4)
 ├── inbox/                 # Nebula — drop raw content here
 ├── stars/
-│   ├── concepts/          # Business definitions and concepts
-│   ├── decisions/         # ADRs — decisions with context and rationale
-│   ├── queries/           # SQL, DAX queries
-│   ├── code/              # Scripts, notebooks, functions
+│   ├── conceptos/         # Business definitions and concepts
+│   ├── decisiones/        # ADRs — decisions with context and rationale
+│   ├── consultas/         # SQL, DAX queries
+│   ├── codigo/            # Scripts, notebooks, functions
 │   ├── endpoints/         # APIs consumed or exposed
-│   ├── meetings/          # Meeting minutes and notes
-│   ├── projects/          # Active initiatives and projects
-│   ├── people/            # Team directory
-│   ├── systems/           # System documentation
-│   ├── data/              # Datasets, databases, tables, pipelines
+│   ├── reuniones/         # Meeting minutes and notes
+│   ├── proyectos/         # Active initiatives and projects
+│   ├── personas/          # People directory
+│   ├── sistemas/          # System documentation
+│   ├── datos/             # Datasets, databases, tables, pipelines
 │   ├── specs/             # Specifications and BRDs
 │   ├── runbooks/          # Operational procedures
-│   ├── documents/         # Reference sources: procedures, forms, diagrams, job descriptions
-│   └── records/           # Changelogs and Claude conversations
+│   ├── documentos/        # Reference sources: procedures, forms, diagrams, job descriptions
+│   └── registros/         # Changelogs and Claude conversations
 ├── constellations/        # Content maps — navigate from here
 ├── templates/             # Templates by star type
-├── archive/               # Dead or remnant stars
-└── mcp-server/            # Telescope — MCP server (Phase 4)
+├── archive/               # Original sources (meeting transcripts) and archived stars
+├── docs/decisiones/       # ADRs about Nova itself
+├── .claude/               # Commands, hooks and the knowledge-audit workflow
+└── mcp-server/            # Telescope — MCP server (Phase 4, not built yet)
 ```
 
 ## Obsidian Configuration
@@ -178,7 +180,7 @@ nova-vault/
 * **Phase 1 — Foundation** ✅ Vault ready with structure, templates, and commands
 * **Phase 2 — Claude Commands** ✅ Populate and maintain the vault without MCP
 * **Phase 3 — Big Bang** ✅ Migrate existing knowledge
-* **Phase 4 — The Telescope** (in progress) MCP server with hybrid search
+* **Phase 4 — The Telescope** (not built yet) Local MCP server: search, link graph, computed backlinks, validity checks. Until then, Claude reads files directly and Obsidian shows backlinks
 * **Phase 5 — Expansion** Multiple points of view (clusters), converging personal POVs
 
 ## Lessons From Real Use
@@ -193,4 +195,4 @@ After about a year of daily use, a structural audit and a knowledge audit of a r
 
 ---
 
-*Nova is your team's knowledge. Every star you add makes the galaxy brighter for everyone.*
+*Nova is your verified point of view. Every star with a source makes the galaxy more trustworthy.*
