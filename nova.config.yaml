@@ -31,8 +31,8 @@ phases:
   - formacion    # stars/ — procesado por Claude en su carpeta destino, pendiente de aprobación humana (/aprobar)
   - activa       # stars/ — conocimiento vigente y verificado
   - muriendo     # stars/ — deprecado, tratar con cautela
-  - muerta       # archive/ — archivado, peso mínimo en búsqueda
-  - remanente    # archive/ — fusionada en otra estrella, solo redirect
+  - muerta       # (en pausa) archive/ — archivado, peso mínimo en búsqueda
+  - remanente    # (en pausa) archive/ — fusionada en otra estrella, solo redirect
 
 # Cúmulos activos = POV. Uno por persona o equipo que afirma conocimiento.
 # Empieza con uno (el tuyo); agrega otros cuando converjas con el POV de alguien más.
@@ -85,7 +85,7 @@ chunked_index_types:
 
 # Sincronización de reuniones de Read.ai (usada por /read-ai-sync y la tarea programada)
 read_ai_sync:
-  owner: Nombre_Apellido       # author/owner de las estrellas creadas
+  author: Nombre_Apellido      # author de las estrellas creadas
   ventana_inicial_dias: 14     # alcance de la primera corrida, sin estado previo
   solape_horas: 48             # re-revisa este margen antes de la última corrida (Read.ai tarda en procesar)
   duracion_minima_min: 5       # reuniones más cortas se omiten

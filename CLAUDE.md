@@ -43,7 +43,9 @@ Lee `nova.config.yaml` para obtener el mapeo canónico `type → carpeta`. El ma
 
 ### Cúmulo = punto de vista (POV)
 
-`cumulo` indica de quién es la verdad que contiene la estrella: la persona o el equipo que la afirma. Nova se usa como el POV de una persona y como contexto de trabajo de sus agentes; el cúmulo deja abierta la opción de juntar varios POV más adelante sin mezclar autorías. Dos POV pueden decir cosas distintas del mismo tema: eso es información, no un error.
+`cumulo` indica de quién es la verdad que contiene la estrella: la persona o el equipo que la afirma. Nova se usa como el POV de una persona y como contexto de trabajo de sus agentes.
+
+El modo por defecto es `cumulo: mi-pov` (`cumulo_default` en `nova.config.yaml`), pensado para quien usará Nova de forma personal. Si más adelante varias personas juntan su conocimiento, cada una usa su propio cúmulo (su POV) y las estrellas no mezclan autorías. Dos POV pueden decir cosas distintas del mismo tema: esa diferencia es información, no un error.
 
 ### Reglas de fase y carpeta
 
@@ -77,7 +79,7 @@ Campos opcionales pero importantes:
 ```yaml
 constellations:
   - "[[Nombre_Constelacion]]"
-owner: Nombre_Apellido   # solo si alguien distinto al author mantiene la estrella
+owner: Nombre_Apellido   # opcional: solo si alguien distinto al author mantiene la estrella
 verificado: YYYY-MM-DD   # última vez que el contenido se confirmó contra su fuente (§15)
 ```
 
@@ -85,6 +87,27 @@ verificado: YYYY-MM-DD   # última vez que el contenido se confirmó contra su f
 
 ### Tipos válidos
 `concept`, `adr`, `query`, `code`, `endpoint`, `meeting`, `project`, `person`, `system`, `dataset`, `database`, `table`, `pipeline`, `dashboard_spec`, `brd`, `runbook`, `document`, `changelog`, `claude_conversation`
+
+### Campos de origen por tipo
+
+Estos campos registran de dónde viene el contenido. Son opcionales y se llenan cuando existe la fuente:
+
+```yaml
+# concept
+source: "de dónde sale la definición (documento, reunión, norma)"
+
+# document
+source_file: archivo.docx    # archivo original del que se tomó
+document_id: DOC_ID          # identificador del documento en su sistema de origen
+
+# meeting
+fuente: read_ai | teams | zoom | meet | manual
+fuente_id: "ID de la reunión en la herramienta de origen"
+fuente_url: "liga al reporte o grabación"
+fuente_archivo: "archive/<nombre>/"
+```
+
+Los campos de `meeting` se explican en su sección más abajo.
 
 ### Campos adicionales por tipo técnico
 
@@ -217,7 +240,7 @@ La supernova se dispara por **evidencia**: aparece algo posterior a `verificado`
 4. Si es tipo técnico, re-ejecuta el enriquecimiento (summary + dependencies) leyendo el código en el repo anclado, y actualiza `commit`.
 5. Actualiza `verificado` y `updated`.
 6. Regenera los embeddings (vía `index_star` del MCP si está disponible).
-7. Solo envía a `inbox/` si hay conflictos que no puedes resolver: dependencias ambiguas, cambios que afectan múltiples estrellas conectadas
+7. Si hay conflictos que no puedes resolver (dependencias ambiguas, cambios que afectan varias estrellas conectadas), deja la estrella en su carpeta con `fase: formacion` y describe el conflicto al usuario. No la muevas a `inbox/`.
 
 Cambios menores (typos, actualización de links) NO son supernova — no cambian `fase`.
 
@@ -227,7 +250,7 @@ Cambios menores (typos, actualización de links) NO son supernova — no cambian
 
 | Acción | Regla |
 |---|---|
-| `nebula → formacion` | Claude Code procesa el contenido |
+| `nebula → formacion` | Claude Code procesa el contenido. Toda estrella nueva nace en `formacion`, incluidos `changelog`, `claude_conversation` y `person`. La única excepción son las reuniones de `/read-ai-sync` que pasan el gate de calidad |
 | `formacion → activa` | El `author` aprueba explícitamente. Excepción: las reuniones de `/read-ai-sync` se activan solas si pasan el gate de calidad (aprobación por política del author) |
 | `activa → muriendo` | El `author` u `owner` decide deprecar |
 | `muriendo → muerta` | El `author` u `owner` archiva |

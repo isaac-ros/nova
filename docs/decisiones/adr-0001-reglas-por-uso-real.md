@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Las reglas de Nova se escribieron antes de que el sistema tuviera uso. Después de cerca de un año de uso diario en un vault real se hicieron dos mediciones.
+Las reglas de Nova se escribieron antes de que el sistema tuviera uso. Después de cerca de un año de uso diario en un vault de referencia se hicieron dos mediciones. Todas las cifras de este documento son de ese vault de referencia, no de este repositorio.
 
 **Auditoría estructural** (scripts de solo lectura sobre el vault y sobre el historial de sesiones del agente):
 
@@ -32,7 +32,7 @@ Las reglas de Nova se escribieron antes de que el sistema tuviera uso. Después 
 | supuesto | 114 | 4 |
 | **Total** | **2,838** | |
 
-- 303 estrellas de conocimiento: 63 sólidas, 197 a revisar, 43 dudosas.
+- Vault de referencia: 303 estrellas de conocimiento: 63 sólidas, 197 a revisar, 43 dudosas.
 - La obsolescencia se concentró en los dominios con código vivo (13% a 17%): estrellas de código, SQL y pipelines que copiaban el repo y se quedaban atrás.
 - Los dominios basados en documentos oficiales salieron como los más sanos (3% a 5% obsoleta).
 - El verificador confirmó 411 de 543 hallazgos y descartó el 24%.
@@ -70,7 +70,7 @@ Ajustar las reglas en tres bloques, cada uno con una métrica que lo justifica y
 - Constelaciones como perspectivas.
 - Originales de reuniones en `archive/`.
 - Naming.
-- Modo local y privacidad.
+- Modo local y privacidad. El modo local se decidió el 2026-07-31 (sin remoto, sin `push` ni `pull`, sin `/sync`); el spec de ciclo de vida previo, que asumía un remoto, se retiró y queda en el historial de git.
 
 ## Opciones consideradas
 
