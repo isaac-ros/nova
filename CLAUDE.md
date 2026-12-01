@@ -12,7 +12,7 @@ Este archivo define cómo Claude Code debe procesar, clasificar, enriquecer y ma
 4. **El MCP es el telescopio.** Cuando está disponible, usa `search_stars` antes de leer archivos directamente.
 5. **Las constelaciones son perspectivas, no contenedores.** Una estrella puede pertenecer a múltiples constelaciones. Las constelaciones no son carpetas.
 6. **Transparencia de fases.** Nunca trates una estrella `muriendo` como verdad vigente. Siempre indica su estado al usuario.
-7. **Ambos lados del link.** Si A depende de B, actualiza `dependencies` en el frontmatter de A Y agrega el backlink en B.
+7. **Un lado del link, el otro calculado.** Si A depende de B, A declara `dependencies: [[B]]`. El link de regreso (B ← A) lo calcula el índice (MCP) o Obsidian; no se escribe a mano. Las constelaciones sí se actualizan en ambos lados (§5.4).
 8. **Gravedad bidireccional del conocimiento.** Al crear o modificar una estrella, identifica qué estrellas `activa` relacionadas podrían volverse stale con el nuevo conocimiento y reporta candidatos a supernova. No basta con agregar el backlink — hay que cerrar el ciclo hacia arriba para evitar deriva silenciosa.
 
 ---
@@ -39,6 +39,10 @@ Lee `nova.config.yaml` para obtener el mapeo canónico `type → carpeta`. El ma
 | `changelog`, `claude_conversation` | `stars/registros/` |
 | `constellation` | `constellations/` |
 
+### Cúmulo = punto de vista (POV)
+
+`cumulo` indica de quién es la verdad que contiene la estrella: la persona o el equipo que la afirma. Nova se usa como el POV de una persona y como contexto de trabajo de sus agentes; el cúmulo deja abierta la opción de juntar varios POV más adelante sin mezclar autorías. Dos POV pueden decir cosas distintas del mismo tema: eso es información, no un error.
+
 ### Reglas de fase y carpeta
 
 - `nebula`: vive en `inbox/`. Contenido crudo sin procesar.
@@ -60,7 +64,7 @@ type: <ver tipos válidos abajo>
 fase: nebula | formacion | activa | muriendo | muerta | remanente
 tags:
   - tag1
-cumulo: <nombre del cúmulo según nova.config.yaml>
+cumulo: <POV: de quién es la verdad que contiene la estrella, según nova.config.yaml>
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
@@ -144,7 +148,7 @@ Cuando creas o modificas una estrella, aplica estas reglas:
 
 2. **Pertenencia a constelación**: Toda estrella `activa` debe linkear a al menos una constelación. Si no existe constelación adecuada, marca con tag `sin-constelacion` y repórtalo.
 
-3. **Bidireccionalidad**: Si A → B, verifica que B tenga mención o backlink hacia A (Obsidian lo genera automáticamente, pero el frontmatter `dependencies` es manual para el MCP).
+3. **Backlinks calculados**: Si A → B, no edites B para agregar el regreso. El índice del MCP calcula los links de entrada a partir de los `dependencies` y wikilinks de salida; Obsidian los muestra en su panel. Mantenerlos a mano no escaló: en el uso real faltaba el 63% de los backlinks.
 
 4. **Actualizar ambos lados**: Cuando agregas una estrella a una constelación, actualiza el campo `constellations` en el frontmatter de la estrella Y agrega el link en el archivo de la constelación.
 

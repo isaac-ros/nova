@@ -1,5 +1,5 @@
 vault_name: "Nova — Knowledge Galaxy"
-cumulo_default: equipo
+cumulo_default: mi-pov   # cúmulo = POV: de quién es la verdad de la estrella (CLAUDE.md §2)
 language: es
 
 # Mapeo type → carpeta en stars/
@@ -34,10 +34,10 @@ phases:
   - muerta       # archive/ — archivado, peso mínimo en búsqueda
   - remanente    # archive/ — fusionada en otra estrella, solo redirect
 
-# Cúmulos activos — editar según los equipos/áreas de tu organización
-# Ejemplo: bi, infraestructura, rpa, negocio, corporativo
+# Cúmulos activos = POV. Uno por persona o equipo que afirma conocimiento.
+# Empieza con uno (el tuyo); agrega otros cuando converjas con el POV de alguien más.
 cumulos:
-  - equipo
+  - mi-pov
 
 # Constelaciones semilla — reemplazar con las de tu organización
 # Ver constellations/ para los archivos MOC correspondientes
