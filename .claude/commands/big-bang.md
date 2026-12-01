@@ -88,7 +88,7 @@ Para aprobar individual: /aprobar [nombre-archivo]
 
 ### Fase 5: Aprobación en bulk
 
-La aprobación en bulk del batch se delega a `/aprobar todas` — ese comando cambia `fase: formacion → activa` en su lugar (los archivos ya están en su carpeta destino desde `/nebula-process`, no se mueven de nuevo), y hace el commit local del lote con confirmación.
+La aprobación en bulk del batch se delega a `/aprobar todas` — ese comando cambia `fase: formacion → activa` en su lugar (los archivos ya están en su carpeta destino desde `/nebula-process`, no se mueven de nuevo), sin commitear. El versionado del lote se pide aparte.
 
 ### Fase 6: Reporte final
 
@@ -107,7 +107,7 @@ La aprobación en bulk del batch se delega a `/aprobar todas` — ese comando ca
 ## Próximos pasos sugeridos
 1. Ejecutar /dark-matter para detectar conexiones faltantes entre las nuevas estrellas
 2. Revisar las X estrellas pendientes de aprobación (`fase: formacion`, ya en su carpeta destino) — usar `/aprobar`
-3. El commit local del lote se hace vía `/aprobar todas`; convención: [star] aprobar: N estrellas
+3. El commit local del lote se pide aparte, con confirmación; convención: [big-bang] <fuente>: N estrellas
 ```
 
 ---

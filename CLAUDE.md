@@ -127,7 +127,7 @@ fuente_archivo: "archive/<nombre>/"
 
 `fuente_id` es la llave para no duplicar: antes de crear una estrella de reunión, busca en `stars/reuniones/` si ya existe una con el mismo `fuente_id`. Si la reunión no viene de una herramienta con ID (notas manuales), usa `fuente: manual` y deja `fuente_id` vacío.
 
-`fuente_archivo` apunta a la copia fiel del original (resumen y transcript sin modificar). Las reuniones de Read.ai entran con `/read-ai-sync`, a mano o desde la tarea programada; la carpeta de `archive/` se versiona junto con la estrella en `/aprobar`.
+`fuente_archivo` apunta a la copia fiel del original (resumen y transcript sin modificar). Las reuniones de Read.ai entran con `/read-ai-sync`, a mano o desde la tarea programada; la carpeta de `archive/` se versiona junto con la estrella.
 
 ---
 
@@ -325,10 +325,10 @@ Solo las que se quedan en el disco del usuario: `git add`, `git commit`, `git st
 
 ### Reglas del ciclo
 
-- El verbo de aprobación es `/aprobar`: pasa una estrella de `formacion` a `activa` y la versiona con un commit local, previa confirmación del usuario.
+- El verbo de aprobación es `/aprobar`: pasa una estrella de `formacion` a `activa`. No commitea: aprobar y versionar son pasos separados.
 - Las sesiones inician con un reporte de estado local vía el hook `SessionStart` (`.claude/hooks/vault-status.sh`): cuántas estrellas están en formación y cuántos cambios hay sin commitear. El hook es de solo lectura y no toca la red.
-- Convención de commits: ver §13. Quién dispara el commit: los comandos `/aprobar`, `/fusion` y `/big-bang` proponen el commit y lo ejecutan tras confirmación explícita del usuario. Fuera de estos comandos, Claude no commitea por su cuenta.
-- El backlog de estrellas ya `activa` pero sin commitear se resuelve pidiéndole a Claude que lo versione. Muestra siempre la lista exacta de archivos y confirma antes de commitear. Nunca `git add -A` a ciegas: barrería `.obsidian/`, `.claude/worktrees/`, borrados y otro ruido no relacionado.
+- Convención de commits: ver §13. El commit se hace por lotes cuando el usuario lo pide. Claude no commitea por su cuenta.
+- Para versionar, Claude agrupa el backlog en lotes con sentido (por ejemplo: reuniones con sus originales, estrellas de un proyecto, cambios de reglas) y explica en el mensaje por qué se hizo el cambio. Muestra siempre la lista exacta de archivos y confirma antes de commitear. Nunca `git add -A` a ciegas: barrería `.obsidian/`, `.claude/worktrees/`, borrados y otro ruido no relacionado.
 
 ---
 

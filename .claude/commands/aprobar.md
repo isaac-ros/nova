@@ -1,8 +1,8 @@
 # /aprobar
 
-Pasa una estrella de `fase: formacion` a `fase: activa` y la versiona en el historial local (commit con confirmación).
+Pasa una estrella de `fase: formacion` a `fase: activa`. Aprobar y versionar son pasos separados: el commit se hace por lotes cuando el usuario lo pide (CLAUDE.md §14).
 
-Es el verbo diario de cierre del ciclo. El usuario no necesita tocar git a mano.
+Es el verbo diario de cierre del ciclo.
 
 **El vault es local.** Este comando nunca hace `push`, `pull` ni `fetch`. Nada sale de la máquina (CLAUDE.md §14).
 
@@ -50,12 +50,9 @@ Para cada estrella aprobada:
 - `updated`: fecha actual
 - No muevas archivos. Ya están en su carpeta destino.
 
-### 5. Versionar en local (commit con confirmación)
+### 5. Sin commit
 
-- `git add` SOLO de los archivos aprobados, más los archivos de constelación que hayan cambiado en este mismo flujo, más la carpeta original que indique `fuente_archivo` si la estrella lo tiene (reuniones traídas por `/read-ai-sync`). Nunca `git add -A`: eso barrería `.obsidian/`, `.claude/worktrees/`, borrados y otro ruido no relacionado.
-- Mensaje de commit según la convención de CLAUDE.md §13: `[star] aprobar: <nombres o "N estrellas">`.
-- Muestra al usuario exactamente qué archivos se van a commitear. Pide confirmación explícita.
-- Al confirmar: `git commit`. Ahí termina. No hay push — el commit se queda en el historial local.
+`/aprobar` no commitea. Atar la aprobación al commit hizo que se acumularan cientos de archivos sin versionar: cuando la persona aprobaba en Obsidian o en otro flujo, el commit nunca llegaba. El versionado se hace por lotes cuando el usuario lo pide (CLAUDE.md §14). Al terminar, reporta cuántos archivos quedan sin commitear.
 
 ### 6. Cerrar el ciclo hacia arriba (gravedad bidireccional)
 
@@ -71,7 +68,7 @@ Para las estrellas recién activadas, evalúa si alguna deja stale a otra estrel
 ✦ Aprobadas: N estrellas → activa
    - [[estrella-1]] (tipo)
    - [[estrella-2]] (tipo)
-   Commit local: <hash corto> "[star] aprobar: ..."
+   Sin commitear: N archivos (versionar cuando lo pidas)
    Candidatos a supernova (hacia arriba): [[destino]] — razón   (o: ninguno)
    Advertencias: [author en por_asignar: X · wikilinks rotos: Y]
 ```
@@ -80,5 +77,5 @@ Para las estrellas recién activadas, evalúa si alguna deja stale a otra estrel
 
 **Reglas:**
 - El usuario aprueba. Claude nunca auto-aprueba.
-- `/aprobar` solo toca estrellas en `formacion`. El backlog de estrellas ya `activa` pero sin commitear se resuelve pidiéndole a Claude que lo versione — mismo criterio: lista exacta de archivos y confirmación antes de commitear.
+- `/aprobar` solo toca estrellas en `formacion` y no commitea. El versionado se pide aparte: lista exacta de archivos (incluida la carpeta de `fuente_archivo` de las reuniones) y confirmación antes de commitear.
 - Nunca `push`, `pull`, `fetch` ni ningún comando que contacte un remoto. El vault no se publica en ningún servicio externo.

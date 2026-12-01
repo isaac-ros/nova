@@ -166,7 +166,7 @@ Encontradas: N   Nuevas: X   Ya en el vault: Y   Pendientes: P   Omitidas: O
    [[destino]]: <qué cambió>
 ```
 
-No hagas commit. Las reuniones activas quedan en el backlog sin commitear; las que se quedaron en `formacion` se cierran con `/aprobar`, que también versiona su carpeta de `archive/`.
+No hagas commit. Las reuniones activas quedan en el backlog sin commitear; las que se quedaron en `formacion` se cierran con `/aprobar`. Al versionar, incluye su carpeta de `archive/`.
 
 ## Modo `archivar-existentes`
 

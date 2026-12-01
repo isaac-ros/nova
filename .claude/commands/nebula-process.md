@@ -167,7 +167,7 @@ Si hay archivos ambiguos o con conflictos que no puedes resolver, repórtalos en
 
 Recuerda al usuario:
 - Las estrellas con `fase: formacion` (ya en su carpeta destino) están listas para revisión
-- Para aprobar: `/aprobar [nombre-archivo]` (cambia la fase y hace un commit local)
+- Para aprobar: `/aprobar [nombre-archivo]` (cambia la fase; el commit se pide aparte)
 
 ---
 
