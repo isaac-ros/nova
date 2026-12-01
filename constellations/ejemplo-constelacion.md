@@ -1,6 +1,6 @@
 ---
 type: constellation
-cumulo: tu-cumulo
+cumulo: mi-pov
 fase: activa
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -29,7 +29,8 @@ updated: YYYY-MM-DD
 
 ## Notas de navegación
 
-*(Contexto sobre cómo navegar esta constelación, qué perspectiva representa, qué NO incluye)*
+*(Contexto sobre cómo navegar esta constelación, qué perspectiva representa, qué NO incluye.
+Si el archivo pasa de `CONSTELLATION_MAX_TOKENS` (ver `nova.config.yaml`), divídelo en sub-secciones o en constelaciones hermanas.)*
 
 ---
 > **Para usar Nova:** elimina este archivo de ejemplo, crea tus propias constelaciones

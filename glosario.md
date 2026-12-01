@@ -2,12 +2,11 @@
 tags:
   - glosario
 updated: YYYY-MM-DD
-owner: Nombre_Apellido
 ---
 
 # Glosario de términos
 
-Referencia para corregir nombres que la transcripción automática de reuniones escribe mal. `/nebula-process` y `/read-ai-sync` lo leen antes de escribir una estrella; `/dark-matter` lo usa para reportar errores que quedaron en el vault.
+Referencia para corregir nombres que la transcripción automática de reuniones escribe mal. `/nebula-process` y `/read-ai-sync` lo leen antes de escribir una estrella; `/dark-matter` lo usa para reportar errores que quedaron en el vault. Este archivo es de sistema, no una estrella: su frontmatter es mínimo a propósito.
 
 ## Cómo se usa
 
@@ -20,7 +19,7 @@ Referencia para corregir nombres que la transcripción automática de reuniones 
 - **Alcance:** se corrigen `stars/` y `constellations/`. Las transcripciones crudas de `archive/` no se tocan; son el registro original.
 - **Auditoría:** cada reunión corregida lleva al final una línea `> Correcciones de transcripción (glosario): ...` con lo que cambió.
 
-Para agregar un término: el procesamiento reporta palabras sospechosas como candidatas, el owner las confirma y se agregan a la tabla que corresponda.
+Para agregar un término: el procesamiento reporta palabras sospechosas como candidatas, quien mantiene el vault las confirma y se agregan a la tabla que corresponda.
 
 ## Sistemas y plataformas
 
