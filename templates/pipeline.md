@@ -1,7 +1,7 @@
 ---
 type: pipeline
 fase: formacion
-cumulo: tu-cumulo
+cumulo: mi-pov
 tags:
   - pipeline
   - etl
@@ -10,7 +10,6 @@ constellations:
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 sistema_fuente: "[[]]"
 sistema_destino: "[[]]"
 frecuencia: diaria | semanal | mensual | event-driven | manual
@@ -42,7 +41,7 @@ verificado: YYYY-MM-DD   # última vez que se confirmó contra la fuente
 ## Dependencias
 
 - Upstream (depende de): [[]]
-- Downstream (alimenta a): [[]]
+- Downstream: Los enlaces entrantes los calcula el índice (MCP) u Obsidian; no se listan a mano.
 
 ## Monitoreo
 

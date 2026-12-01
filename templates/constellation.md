@@ -1,6 +1,6 @@
 ---
 type: constellation
-cumulo: tu-cumulo
+cumulo: mi-pov
 fase: activa
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -18,6 +18,12 @@ updated: YYYY-MM-DD
 
 ### Categoría B
 - [[Estrella 3]] — descripción breve
+
+### Reuniones
+- [[Reunión 1]]
+
+### Registros
+- [[Changelog o auditoría 1]]
 
 ## Conexiones con otras constelaciones
 

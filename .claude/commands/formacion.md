@@ -21,19 +21,24 @@ Si no hay ninguna, informa "No hay estrellas en formación pendientes" y detente
 
 ### 2. Gate de calidad — por estrella
 
-Igual que el paso 3 de `/aprobar`, pero solo para reportar:
+Igual que el paso 3 de `/aprobar` (mismos criterios de wikilinks, `verificado`, ancla y fuente), pero solo para reportar:
 
 - **Frontmatter obligatorio completo**: `type`, `fase`, `tags`, `cumulo`, `created`, `updated`, `author`. `owner` es opcional.
 - **`author` en `por_asignar`**: adviértelo.
 - **Constelación**: al menos una entrada en `constellations`, o tag `sin-constelacion`.
 - **Wikilinks del cuerpo**: que resuelvan a un archivo existente en `stars/`, `constellations/` o `archive/`. Reporta los rotos.
+- **`verificado`**: en estrellas de conocimiento (todos los tipos menos `meeting`, `changelog`, `claude_conversation`, `constellation` y `person`), que exista y tenga fecha.
+- **Ancla al repo** (`code`, `query`, `pipeline`): si `repo` está lleno, que `ruta` y `commit` también lo estén y que el cuerpo no copie el código.
+- **Fuente**: cifras, reglas, decisiones, nombres de objeto y roles con su fuente, o marcados como "por confirmar" (CLAUDE.md §6 Paso 2b).
+
+Las tres últimas son advertencias, no bloquean.
 
 ### 3. Señal de fundamento — detectar contenido hueco o mal derivado
 
 El usuario puede sospechar que una estrella nació de una conversación con un LLM y se promovió por error, sin un origen real en el vault (una reunión, una tabla, un sistema, un requerimiento). Evalúa cada estrella contra estas señales:
 
 - **Sin anclaje**: cero wikilinks salientes (`dependencies` vacío y sin `[[...]]` en el cuerpo) y cero entrantes. No cuelga de nada del vault.
-- **Sin trazabilidad de origen**: no cita una sesión (`source`), una tabla, un sistema, o fechas/nombres concretos — es prosa genérica sin datos verificables (nombres de columnas, personas reales, números, IDs de sistema).
+- **Sin trazabilidad de origen**: no cita una fuente (reunión con fecha, ruta, commit, ADR, tabla o sistema), no tiene `verificado`, o carece de fechas/nombres concretos — es prosa genérica sin datos verificables (nombres de columnas, personas reales, números, IDs de sistema).
 - **Contenido mínimo**: menos de ~15 líneas de cuerpo sin sustancia técnica ni decisiones.
 - **Posible duplicado**: título o alcance casi idéntico a otra estrella ya `activa` — puede ser el resultado de reprocesar el mismo insumo dos veces.
 
@@ -72,7 +77,7 @@ Después de la tabla:
 - ✅ Fundamentadas: N — listas para /aprobar
 - 🟡 Revisar: N — [[lista]]
 - 🔴 Posible error: N — [[lista]] · señales: <cuáles disparó cada una>
-- ⚠️ Advertencias de frontmatter: author en por_asignar (N) · wikilinks rotos (N) · sin constelación (N)
+- ⚠️ Advertencias de frontmatter: author en por_asignar (N) · wikilinks rotos (N) · sin constelación (N) · sin verificado (N) · sin ancla al repo (N) · sin fuente (N)
 
 ## Recomendación
 - Aprobar directo: [[a]], [[b]], ...

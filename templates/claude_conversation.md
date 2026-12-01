@@ -1,7 +1,7 @@
 ---
 type: claude_conversation
-fase: activa
-cumulo: tu-cumulo
+fase: formacion
+cumulo: mi-pov
 tags:
   - claude
   - investigacion
@@ -10,7 +10,6 @@ constellations:
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 ---
 
 # [Claude] Título del problema o investigación

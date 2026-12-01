@@ -1,7 +1,7 @@
 ---
 type: project
 fase: formacion
-cumulo: tu-cumulo
+cumulo: mi-pov
 tags:
   - proyecto
 constellations:
@@ -9,13 +9,15 @@ constellations:
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 status: en_definicion | en_progreso | pausado | completado | cancelado
 fecha_inicio: YYYY-MM-DD
 fecha_objetivo: YYYY-MM-DD
+verificado: YYYY-MM-DD   # última vez que se confirmó contra la fuente
 ---
 
 # PRJ-XXXX: Nombre del Proyecto
+
+> Fuente y vigencia: cada cifra, regla, decisión, nombre de objeto o rol lleva su fuente (ruta, reunión con fecha, commit o ADR). Lo que no tenga fuente se escribe como "por confirmar".
 
 ## Objetivo
 
@@ -57,3 +59,9 @@ Qué avanzó, qué bloqueó, próximos pasos.
 ## Lecciones aprendidas
 
 *(completar al cierre del proyecto)*
+
+## Historial
+
+Una línea por cada cambio de verdad (no por typos): qué decía, qué dice ahora y la evidencia del cambio.
+
+- `YYYY-MM-DD`: antes "...", ahora "...". Evidencia: [[changelog-o-reunion]] / commit `abc1234` / ruta:línea

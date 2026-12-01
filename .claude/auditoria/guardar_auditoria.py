@@ -23,7 +23,7 @@ data = {}
 for lo in lotes:
     a = results.get('auditar:' + lo)
     om = results.get('auditar:' + lo + ':omitidas')
-    if a and om:
+    if isinstance(a, dict) and isinstance(om, dict) and om.get('estrellas'):
         a = {**a, 'estrellas': a['estrellas'] + om['estrellas']}
     data[lo] = {'auditoria': a, 'verificacion': results.get('verificar:' + lo)}
 json.dump(data, open(f'{OUT}/resultados-{NOMBRE}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -34,6 +34,9 @@ def esc(s):
 md = []; tot_cls = collections.Counter(); tot_ver = collections.Counter(); conf_tot = ver_tot = 0; por_lote = []
 for lo in lotes:
     a = data[lo]['auditoria']
+    if not isinstance(a, dict) or not isinstance(a.get('estrellas'), list):
+        print('aviso: lote', lo, 'sin resultado de auditoría válido, se omite')
+        continue
     for e in a['estrellas']:
         tot_ver[e['veredicto']] += 1
         for af in e['afirmaciones']:
@@ -44,10 +47,16 @@ for lo in lotes:
 md.append('## Resumen\n')
 md.append(f"- Lotes: {', '.join(lotes)}.")
 md.append(f"- Estrellas auditadas: {sum(tot_ver.values())} ({', '.join(f'{k}: {v}' for k, v in tot_ver.most_common())}).")
-md.append(f"- Afirmaciones clasificadas: {sum(tot_cls.values())} ({', '.join(f'{k}: {v}' for k, v in tot_cls.most_common())}).")
+tot = sum(tot_cls.values()) or 1
+md.append(f"- Afirmaciones clasificadas: {sum(tot_cls.values())} ({', '.join(f'{k}: {v} ({100 * v / tot:.0f}%)' for k, v in tot_cls.most_common())}).")
+dudosas = [os.path.basename(e['estrella'])[:-3] if e['estrella'].endswith('.md') else os.path.basename(e['estrella'])
+           for lo in lotes if isinstance(data[lo]['auditoria'], dict) for e in data[lo]['auditoria']['estrellas'] if e['veredicto'] == 'dudosa']
+md.append('- Dudosas (revisar primero): ' + (', '.join(f'[[{d}]]' for d in dudosas) if dudosas else 'ninguna') + '.')
 md.append(f"- Contradicciones u obsolescencias confirmadas por el verificador: {conf_tot} de {ver_tot} ({'; '.join(por_lote)}).\n")
 for lo in lotes:
     a = data[lo]['auditoria']; v = data[lo]['verificacion'] or {}
+    if not isinstance(a, dict) or not isinstance(a.get('estrellas'), list):
+        continue
     vd = {x['id']: x for x in (v.get('veredictos') or [])}
     md.append(f'## Lote `{lo}`\n')
     md.append('| Estrella | Veredicto | Resumen |\n|---|---|---|')

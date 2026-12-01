@@ -1,16 +1,16 @@
 ---
 type: adr
 fase: formacion
-cumulo: tu-cumulo
+cumulo: mi-pov
 tags:
   - decision
   - arquitectura
 constellations:
   - "[[]]"
+fecha: YYYY-MM-DD   # fecha de la decisión
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 status: propuesta | aceptada | deprecada | supersedida
 superseded_by: "[[]]"
 ---
@@ -49,6 +49,6 @@ Razón principal de la elección.
 ## Estado
 
 - [ ] Propuesta
-- [ ] En revisión
 - [x] Aceptada
-- [ ] Deprecada (ver [[ADR-XXXX]])
+- [ ] Deprecada
+- [ ] Supersedida (ver [[ADR-XXXX]])

@@ -1,7 +1,7 @@
 ---
 type: concept
 fase: formacion
-cumulo: tu-cumulo
+cumulo: mi-pov
 tags:
   - 
 constellations:
@@ -9,7 +9,6 @@ constellations:
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 source: 
 verificado: YYYY-MM-DD   # última vez que se confirmó contra la fuente
 ---

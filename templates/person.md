@@ -1,7 +1,7 @@
 ---
 type: person
-fase: activa
-cumulo: tu-cumulo
+fase: formacion
+cumulo: mi-pov
 tags:
   - equipo
 constellations:
@@ -9,7 +9,7 @@ constellations:
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
+# verificado: YYYY-MM-DD   # opcional: última vez que se confirmó el rol y los datos
 ---
 
 # Nombre Completo
@@ -19,9 +19,9 @@ owner: Nombre_Apellido
 | Campo | Valor |
 |---|---|
 | Rol | |
-| Área | BI / Infraestructura / RPA / Negocio |
+| Área | |
 | Email | |
-| Teams | |
+| Canal de contacto | |
 | Ubicación | |
 
 ## Dominio de conocimiento
@@ -38,6 +38,6 @@ owner: Nombre_Apellido
 
 - [[]]
 
-## Owner de estas estrellas
+## Estrellas relacionadas
 
-*(Lista de estrellas donde esta persona es `owner` — generado por el MCP)*
+Los enlaces entrantes los calcula el índice (MCP) u Obsidian; no se listan a mano.

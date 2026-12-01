@@ -112,16 +112,16 @@ Sigue `/nebula-process` (`.claude/commands/nebula-process.md`) para una estrella
 - **Frontmatter:**
   ```yaml
   fase: formacion   # se cambia a activa en el paso 6.5 si pasa el gate
-  author: <owner de la config>
-  owner: <owner de la config>
+  author: <author de la config>   # clave `author` en read_ai_sync
+  cumulo: <cumulo_default>        # sale de nova.config.yaml, no se pregunta
   fecha: <fecha local>
   fuente: read_ai
   fuente_id: "<id>"
   fuente_url: "<report_url>"
   fuente_archivo: "archive/<nombre>/"
   ```
-- **Cuerpo:** objetivo, puntos discutidos (a partir de los capítulos y el transcript, no solo del summary), decisiones, tabla de acción items con responsable enlazado y próxima reunión si se mencionó. Usa el transcript para precisar cifras, nombres de sistemas y acuerdos que el summary aplana.
-- **Constelaciones y dependencias:** pasos 5 y 5.5 de `/nebula-process`. Reporta candidatos a supernova; no edites estrellas destino.
+- **Cuerpo:** objetivo, puntos discutidos (a partir de los capítulos y el transcript, no solo del summary), decisiones, tabla de acción items con responsable enlazado próxima reunión si se mencionó y la sección final "Estrellas a las que aterrizó esta reunión". Usa el transcript para precisar cifras, nombres de sistemas y acuerdos que el summary aplana.
+- **Constelaciones y dependencias:** pasos 5 y 5.5 de `/nebula-process`. Reporta candidatos a supernova; no edites estrellas destino ni les agregues backlinks. Lo único que se edita es el archivo de la constelación (CLAUDE.md §5.4).
 
 ### 6.5. Gate de calidad y activación
 
@@ -131,9 +131,10 @@ Aplica el gate del paso 3 de `/aprobar` (`.claude/commands/aprobar.md`) a la est
 - al menos una constelación en `constellations` (no vale el tag `sin-constelacion` para activar)
 - todos los wikilinks del cuerpo y del frontmatter resuelven a un archivo existente
 - la carpeta de `archive/` existe con `Recap.txt`, `Transcript.txt` y `meeting.json`
+- **reunión sin destino (advertencia, no bloquea):** la estrella enlaza al menos una estrella de conocimiento (todo lo que no sea `meeting`, `person`, `changelog` ni `claude_conversation`) o dice explícitamente en la sección final que no hubo nada que aterrizar (CLAUDE.md §10)
 - **check del glosario:** existe la línea `> Correcciones de transcripción (glosario)`, y una búsqueda (Grep) de cada error con regla `auto` de las secciones confirmadas no encuentra ninguno en la estrella, ignorando esa misma línea de auditoría (mismo criterio que el check 8 de `/dark-matter`). Si dejaste algún error `contextual` sin corregir porque el contexto no alcanzaba para decidir, la estrella se queda en `formacion` y el reporte muestra la línea de contexto. Los usos legítimos de una palabra `contextual` no bloquean
 
-Si pasa: `fase: activa`. En las constelaciones, enlázala en la sección principal de reuniones, no en la de sesiones en formación.
+Si pasa: `fase: activa`. En las constelaciones, enlázala en la sección `### Reuniones` de la constelación, no en `### Estrellas candidatas`.
 
 Si no pasa: déjala en `formacion` y repórtala con la razón. El usuario la cierra con `/aprobar`.
 
@@ -151,6 +152,7 @@ Encontradas: N   Nuevas: X   Ya en el vault: Y   Pendientes: P   Omitidas: O
 
 ✦ activa      <nombre>.md   (<participantes>)   → [[constelacion]]
    Original: archive/<nombre>/
+   Destino: [[estrella-de-conocimiento]] | sin destino (advertencia)
    Glosario: <"Variante" → Correcto, ...> | ninguna
 ✧ formacion   <nombre>.md   no pasó el gate: <razón>
    Glosario: <"Variante" → Correcto, ...> | dudas: <término contextual y su línea>
@@ -174,5 +176,5 @@ Para estrellas `fuente: read_ai` que ya están en el vault pero no tienen origin
 
 1. Lista las estrellas de `stars/reuniones/` con `fuente: read_ai` y sin `fuente_archivo`, o cuya carpeta en `archive/` no existe.
 2. Para cada una, ejecuta los pasos 3 y 5 con su `fuente_id`, usando el nombre del archivo de la estrella como `<nombre>`.
-3. Agrega `fuente_archivo` al frontmatter de la estrella. Es un cambio menor: no cambia `fase` ni `updated` (CLAUDE.md §7).
+3. Agrega `fuente_archivo` al frontmatter de la estrella. Es un cambio menor: no cambia `fase` (CLAUDE.md §7).
 4. Procesa en lotes de 10 y reporta avance entre lotes.

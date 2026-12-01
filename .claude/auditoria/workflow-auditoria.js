@@ -7,8 +7,9 @@ export const meta = {
   ],
 }
 
-// args: { vault, memoria?, dominio, fuentes, lotes: [{ clave, nombre, estrellas: [rutas relativas al vault] }] }
-// Lotes de 15 a 18 estrellas. En el uso real cada par auditor + verificador costó ~0.25 a 0.35 M tokens.
+// args: { vault, memoria?, dominio, fuentes, model?, effort?, lotes: [{ clave, nombre, estrellas: [rutas relativas al vault] }] }
+// model por defecto 'sonnet', effort por defecto 'high'. Tope real de agentes: 2 por lote (auditor y verificador) más 1 por lote si hay re-auditoría de omitidas.
+// Lotes de 15 a 18 estrellas. En un vault de referencia cada par auditor + verificador costó ~0.25 a 0.35 M tokens.
 const LOTES = args.lotes
 const DOMINIO = args.dominio
 const VAULT = args.vault
@@ -83,7 +84,7 @@ const VERDICT_SCHEMA = {
 
 const FUENTES = `
 Fuentes de evidencia (solo lectura):
-- Vault Nova en ${VAULT}: reuniones en stars/reuniones/ (campo fecha y fuente_archivo), changelogs en stars/registros/, ADRs en stars/decisiones/, originales de reuniones (Transcript.txt, Recap.txt, meeting.json) en archive/<carpeta>/, insumos en temp/ e inbox/.
+- Vault Nova en ${VAULT}: reuniones en stars/reuniones/ (campo fecha y fuente_archivo), changelogs en stars/registros/, ADRs en stars/decisiones/, originales de reuniones (Transcript.txt, Recap.txt, meeting.json) en archive/<carpeta>/, insumos en inbox/.
 ${args.fuentes}${MEMORIA}
 Busca con Grep/Glob antes de leer archivos completos. No ejecutes SQL, notebooks ni llamadas a servicios. No edites ningún archivo.`
 

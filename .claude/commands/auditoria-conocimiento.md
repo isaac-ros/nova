@@ -13,7 +13,7 @@ Clasifica las afirmaciones de las estrellas de conocimiento según su evidencia 
 
 ## Por qué existe
 
-En el uso real, una auditoría de 303 estrellas encontró que 1 de cada 5 afirmaciones estaba obsoleta o contradicha, mientras que los supuestos eran solo 4%. Sin auditoría, esa deriva no se ve: las estrellas siguen en `activa` y los agentes las usan como verdad.
+En un vault de referencia, una auditoría de 303 estrellas encontró que 1 de cada 5 afirmaciones estaba obsoleta o contradicha, mientras que los supuestos eran solo 4%. Sin auditoría, esa deriva no se ve: las estrellas siguen en `activa` y los agentes las usan como verdad.
 
 ## Instrucciones
 
@@ -27,7 +27,7 @@ En el uso real, una auditoría de 303 estrellas encontró que 1 de cada 5 afirma
 
 Pregunta al usuario o infiere de las estrellas:
 - Repos de código del dominio (rutas locales, solo lectura).
-- Documentos originales en `archive/`, `temp/` o `inbox/`.
+- Documentos originales en `archive/` o `inbox/`.
 - Carpeta de memoria del agente, si existe (evidencia débil).
 
 Si una familia de estrellas viene de documentos que **no están en disco** (procedimientos, formatos, manuales), dilo en `fuentes`: el auditor verifica coherencia contra otras estrellas y reuniones, y no penaliza la falta del original.
@@ -42,16 +42,20 @@ Usa `.claude/auditoria/workflow-auditoria.js` con:
   "memoria": "<ruta de memoria del agente, opcional>",
   "dominio": "<nombre y descripción corta del dominio>",
   "fuentes": "<lista de repos y carpetas de evidencia, una por línea con '- '>",
+  "model": "<opcional, por defecto sonnet>",
+  "effort": "<opcional, por defecto high>",
   "lotes": [{ "clave": "kebab-case", "nombre": "Subtema", "estrellas": ["stars/.../a.md"] }]
 }
 ```
 
 - **Modelo:** subagentes en un modelo de costo medio con esfuerzo alto. La orquestación queda en el modelo principal.
-- **Tamaño:** no más de 10 agentes por corrida (un auditor y un verificador por lote, hasta 5 lotes). Para todo el vault, corre oleadas por dominio una tras otra.
-- **Costo de referencia:** ~0.25 a 0.35 M tokens por lote de 15 a 18 estrellas (auditor más verificador).
+- **Tamaño:** hasta 5 lotes por corrida. Cada lote usa un auditor y un verificador (10 agentes), más hasta un auditor extra por lote si el primero omite estrellas y se re-auditan (tope real: 15 agentes). Para todo el vault, corre oleadas por dominio una tras otra.
+- **Costo de referencia (de un vault de referencia):** ~0.25 a 0.35 M tokens por lote de 15 a 18 estrellas (auditor más verificador).
 - El script re-audita las estrellas que el auditor omita y verifica todas las `contradicha` y `obsoleta`.
 
 ### 4. Guardar resultados
+
+El journal es el archivo `journal.jsonl` de la corrida del workflow; la ruta la informa el propio workflow al terminar (o la carpeta de corridas de tu entorno).
 
 ```
 python -I .claude/auditoria/guardar_auditoria.py <journal.jsonl del workflow> <nombre> archive/auditoria-conocimiento-<YYYY-MM-DD>/
@@ -66,7 +70,9 @@ Crea un `changelog` en `stars/registros/changelog-auditoria-conocimiento-<domini
 - La línea "**Nada de esto se aplicó a las estrellas.**"
 - El contenido de `resumen-<nombre>.md`.
 
-Enlázalo en la sección `### Registros` de cada constelación del dominio.
+Enlázalo en la sección `### Registros` de cada constelación del dominio (la trae `templates/constellation.md`; agrégala si falta).
+
+Si el usuario pide versionar, el commit usa el prefijo `[audit]` (CLAUDE.md §13), por lotes y con la lista exacta de archivos.
 
 ### 6. Calibrar (primera vez o al cambiar el prompt)
 
@@ -88,5 +94,5 @@ Antes de auditar todo el vault, corre un piloto en un dominio y arma una muestra
 
 **Reglas:**
 - Los agentes solo leen: no editan estrellas, no ejecutan SQL, notebooks ni llamadas a servicios.
-- Un hallazgo sin verificar no se aplica. En el uso real el verificador descartó 1 de cada 4.
+- Un hallazgo sin verificar no se aplica. En un vault de referencia el verificador descartó 1 de cada 4.
 - Compara contra la auditoría anterior del mismo dominio cuando exista: lo que importa es la tendencia de `obsoleta`, `contradicha` e `inferida`.

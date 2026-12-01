@@ -37,7 +37,7 @@ Espera confirmación del usuario.
 ### Fase 2: Depósito en inbox
 
 Para cada archivo confirmado:
-1. Copia el archivo a `inbox/` con un nombre descriptivo en `kebab-case`
+1. Copia el archivo a `inbox/` con un nombre descriptivo en `kebab-case`. Si es código, SQL o un pipeline que vive en un repo, no copies el contenido: deposita una nota en `inbox/` con la ruta del repo, la ruta del archivo y el commit leído, para que la estrella guarde el ancla (CLAUDE.md §3, §6 Paso 2b)
 2. Agrega metadata mínimo como comentario o frontmatter básico:
    ```yaml
    ---
@@ -45,12 +45,15 @@ Para cada archivo confirmado:
    source: [ruta o descripción del origen]
    tipo_probable: [inferido por extensión]
    big_bang_batch: [fecha]
+   repo: [ruta local del repo, si aplica]
+   ruta: [archivo dentro del repo, si aplica]
+   commit: [hash leído, si aplica]
    ---
    ```
 
 ### Fase 3: Procesamiento por lotes
 
-Ejecuta `/nebula-process` en el lote depositado.
+Ejecuta `/nebula-process` en el lote depositado. Ese comando aplica el Paso 2b (fuente, `verificado`, ancla al repo, `## Historial`) y toma `cumulo` de `cumulo_default`.
 
 Procesa en grupos de 10-15 archivos para que el usuario pueda revisar sin abrumarse.
 
@@ -97,7 +100,7 @@ La aprobación en bulk del batch se delega a `/aprobar todas` — ese comando ca
 
 ## Resultado
 - Estrellas creadas: X
-- Estrellas en revisión: Y (en inbox/ con fase: formacion)
+- Estrellas en revisión: Y (en su carpeta destino, con `fase: formacion`)
 - Archivos descartados: Z
 
 ## Nuevas estrellas por constelación
@@ -118,4 +121,4 @@ La aprobación en bulk del batch se delega a `/aprobar todas` — ese comando ca
 - Todo el procesamiento es local. El lote nunca se publica en un remoto (CLAUDE.md §14).
 - Si un archivo ya existe en el vault (mismo nombre o contenido idéntico), reportarlo como posible duplicado antes de procesar. No crear duplicados silenciosamente.
 - Máximo recomendado por sesión de Big Bang: 50-100 archivos. Para volúmenes mayores, dividir en sesiones.
-- Contenido sensible: se acepta en el vault sin filtrado.
+- Contenido sensible: márcalo en el reporte. Nada sale de la máquina.

@@ -2,6 +2,8 @@
 
 Fusiona estrellas duplicadas o parciales en una sola estrella definitiva.
 
+**En pausa (CLAUDE.md §8). Solo con petición explícita del usuario.**
+
 ## Uso
 
 ```
@@ -20,6 +22,8 @@ Lee todas las estrellas a fusionar. Presenta al usuario:
 - Por qué se sugiere la fusión (similitud detectada, tags compartidos, etc.)
 - Una propuesta de la estrella resultante
 
+Si las estrellas tienen `cumulo` distinto, no se fusionan: cada una es el punto de vista de alguien y la diferencia es información (CLAUDE.md §2). Informa al usuario y detente.
+
 Pregunta: **"¿Procedemos con la fusión? ¿Deseas modificar algo de la estrella resultante?"**
 
 **NO ejecutes ningún cambio hasta recibir aprobación.**
@@ -31,16 +35,19 @@ Una vez aprobado, construye la estrella resultante:
 - **Tipo**: el mismo que las originales (o el más específico si difieren)
 - **Título**: el más claro y descriptivo de los candidatos (el usuario puede modificarlo)
 - **Contenido**: integración de lo mejor de cada estrella — sin duplicar, sin contradicciones
-  - Si hay contradicciones: elige la versión más reciente (`updated` más reciente) y documenta la discrepancia en las notas
+  - Si hay contradicciones: gana la fuente de mayor rango según la jerarquía de evidencia (CLAUDE.md §15); si el rango es igual, la más reciente. Registra la discrepancia en `## Historial`
 - **Frontmatter**:
-  - `fase: activa`
+  - `fase: formacion` (el usuario la aprueba después con `/aprobar`)
+  - `cumulo`: el mismo de las originales
+  - `verificado`: fecha actual, solo si confirmaste el contenido contra su fuente
+  - `repo`, `ruta`, `commit`: si son `code`, `query` o `pipeline` con ancla, conserva el ancla (no copies el código)
   - `tags`: unión de todos los tags
   - `constellations`: unión de todas las constelaciones
   - `dependencies`: unión de todas las dependencias
   - `created`: la fecha más antigua de las originales
   - `updated`: fecha actual
   - `author`: `author` de la estrella más reciente (o la más completa)
-  - `owner`: el `owner` con mayor frecuencia entre las originales
+  - `owner`: solo si las originales lo tienen y coincide
   - `summary`: regenerado para la estrella fusionada (si es tipo técnico)
 
 ### 3. Actualizar las estrellas originales

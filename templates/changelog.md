@@ -1,7 +1,7 @@
 ---
 type: changelog
-fase: activa
-cumulo: tu-cumulo
+fase: formacion
+cumulo: mi-pov
 tags:
   - changelog
 constellations:
@@ -9,7 +9,6 @@ constellations:
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 sistema: "[[]]"
 ---
 

@@ -47,6 +47,15 @@ Genera el `summary` con **exactamente 2 oraciones**:
 - Oración 2: qué toca / qué usa
 - Ejemplo: "Script que carga el catálogo de productos desde el archivo CSV fuente. Lee `productos_raw.csv` y escribe en la tabla `dim_producto` del warehouse."
 
+### 2b. Fuente y vigencia (todos los tipos)
+
+Aplica el Paso 2b de CLAUDE.md §6:
+
+- Cada cifra, regla, decisión, nombre de objeto o rol lleva su fuente en el texto: ruta y línea, reunión con fecha, commit o ADR. Lo que no tenga fuente se escribe como "por confirmar".
+- Para `query`, `code` y `pipeline` que vienen de un repo, llena `repo`, `ruta` y `commit` (hash leído al procesar) y **no copies el código**: documenta lo que el código no dice (porqué, decisiones, hallazgos, cómo se valida). Si el archivo del inbox no tiene repo, la estrella es la fuente y el ancla queda vacía.
+- Llena `verificado` con la fecha de hoy en los tipos de conocimiento (todos menos `meeting`, `changelog`, `claude_conversation`, `constellation` y `person`).
+- Si el tipo tiene sección `## Historial`, déjala con la línea de ejemplo del template hasta que haya un cambio real.
+
 ### 3. Construcción del archivo
 
 Aplica el template de `templates/[type].md` como base.
@@ -56,7 +65,7 @@ Escribe el frontmatter completo:
 ---
 type: [tipo detectado]
 fase: formacion
-cumulo: [según nova.config.yaml cumulo_default]
+cumulo: [valor de cumulo_default en nova.config.yaml]
 tags:
   - [tags inferidos del contenido]
 constellations:
@@ -64,7 +73,8 @@ constellations:
 created: [fecha actual]
 updated: [fecha actual]
 author: [si se puede inferir del contenido, sino: por_asignar]
-# campos adicionales según tipo
+verificado: [fecha de hoy, solo tipos de conocimiento]
+# campos adicionales según tipo (repo, ruta, commit en code, query y pipeline)
 ---
 ```
 
@@ -73,14 +83,14 @@ Estructura el contenido del archivo según el template del tipo.
 ### 4. Naming del archivo
 
 Usa `kebab-case` en español, sin tildes en el nombre de archivo. Descriptivo y único.
-- Ejemplo: `query-costo-nomina-mensual.md`, `script-carga-inventario.md`
+- Ejemplo: `query-ventas-mensual.md`, `script-carga-inventario.md`
 
 ### 5. Links y dependencias
 
 - Busca estrellas existentes en `stars/` que sean dependencias directas
 - Agrega wikilinks en el cuerpo y en el campo `dependencies` del frontmatter
 - Agrega el link a la constelación correspondiente en `constellations/`
-- Actualiza el campo `constellations` en el frontmatter de la constelación si es necesario
+- Actualiza el campo `constellations` en el frontmatter de la estrella (CLAUDE.md §5.4). El archivo de la constelación es la fuente de verdad de su membresía
 
 ### 5.5. Propagación de conocimiento (candidatos a supernova)
 
@@ -103,9 +113,7 @@ Si la respuesta es sí para **alguno**, marca el destino como **candidato a supe
 
 **Regla por defecto:** *reportar, no editar*. No modifiques la estrella destino automáticamente — el usuario decide.
 
-Excepciones en que sí puedes editar directamente:
-- Agregar un wikilink nuevo desde el destino a la nueva estrella (backlink explícito, §5.3)
-- Agregar el link a la constelación correspondiente (§5.4)
+La única edición permitida es agregar la estrella al archivo de la constelación correspondiente (§5.4). No agregues backlinks a mano en las estrellas destino: los calcula el índice (MCP) u Obsidian (§5.3).
 
 ### 6. Mover el archivo
 
@@ -123,7 +131,7 @@ Al terminar **cada archivo**, presenta:
    Constelación: [[constelacion]]
    Summary: "[summary generado]"
    Links creados: [[estrella1]], [[estrella2]]
-   Acción pendiente: Revisar y cambiar fase: formacion → activa
+   Acción pendiente: revisar y aprobar con /aprobar
 ```
 
 Al final del lote, presenta también una **tabla resumen agrupada por carpeta** para que el usuario vea de un vistazo qué se creó y dónde quedó (sin mover nada manualmente):

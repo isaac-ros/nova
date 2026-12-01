@@ -1,7 +1,7 @@
 ---
 type: meeting
 fase: formacion
-cumulo: tu-cumulo
+cumulo: mi-pov
 tags:
   - reunion
 constellations:
@@ -9,7 +9,6 @@ constellations:
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 fecha: YYYY-MM-DD
 participantes:
   - "[[Nombre_Apellido]]"
@@ -56,3 +55,9 @@ fuente_archivo: ""
 
 Fecha: YYYY-MM-DD
 Objetivo: 
+
+## Estrellas a las que aterrizó esta reunión
+
+- [[]]
+
+*(Si no hubo conocimiento que aterrizar, escribe "ninguna" y el motivo.)*

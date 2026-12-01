@@ -34,7 +34,7 @@ Si el MCP está disponible: usa `report_dark_matter(check_fusion_candidates=true
 
 Si no hay MCP: busca estrellas con el mismo título o títulos muy similares, o estrellas con exactamente los mismos tags y mismo tipo.
 
-Agrupa en clusters de 3+ estrellas cuando aplique — son candidatos a `/fusion`.
+Agrupa en clusters de 3+ estrellas cuando aplique. Son candidatos a `/fusion`, que está en pausa (CLAUDE.md §8): solo informa, no ejecutes ni propongas ejecutar la fusión.
 
 ### Check 4: Materia oscura — conexiones implícitas faltantes
 
@@ -69,7 +69,7 @@ No corrijas nada desde este check; solo reporta.
 
 ### Check 9: Vigencia
 
-- **Técnicas con ancla**: para cada estrella con `repo` y `ruta`, revisa si hay commits posteriores a `commit` en esa ruta (`git -C <repo> log --oneline <commit>..HEAD -- <ruta>`, solo lectura). Si los hay, es candidata a supernova.
+- **Técnicas con ancla**: para cada estrella con `repo` y `ruta`, revisa si hay commits posteriores a `commit` en esa ruta (`git -C <repo> log --oneline <commit>..HEAD -- <ruta>`, solo lectura). Si los hay, es candidata a supernova. Si el `repo` no existe en disco, informa "repo no encontrado" y sigue con el resto; no falla.
 - **Evidencia posterior**: estrellas cuyo `verificado` es anterior a una reunión, changelog o ADR que las enlaza.
 - **Sin verificar**: estrellas `activa` sin `verificado` o con `verificado` de hace más de `VIGENCIA_DAYS` días.
 
@@ -99,7 +99,7 @@ Reuniones `activa` que no enlazan ninguna estrella de conocimiento (todo lo que 
 
 ## 🟡 Candidatos a Fusión Estelar (X pares / Y clusters)
 - [[estrella-a]] ↔ [[estrella-b]] — similitud: 0.94
-  Cluster: [[a]], [[b]], [[c]] → candidatos a /fusion
+  Cluster: [[a]], [[b]], [[c]] → candidatos a /fusion (en pausa, solo informar)
 
 ## 🟡 Conexiones implícitas faltantes (X)
 - [[estrella-x]] ↔ [[estrella-y]] — 4 tags en común: tag1, tag2, tag3, tag4
@@ -128,15 +128,15 @@ Reuniones `activa` que no enlazan ninguna estrella de conocimiento (todo lo que 
 
 ## Acciones recomendadas
 
-1. Ejecutar `/fusion` para el cluster: [[a]], [[b]], [[c]]
-2. Aprobar o descartar estrellas stale en inbox/
-3. Crear constelación "Integraciones_SAP" — responder: sí/no
+1. Revisar el cluster [[a]], [[b]], [[c]] (candidato a `/fusion`, en pausa: solo informar)
+2. Aprobar o descartar estrellas stale en `stars/`
+3. Crear constelación "Integraciones_ERP" — responder: sí/no
 4. Agregar links faltantes entre [[x]] ↔ [[y]]
 ```
 
 ---
 
 **Notas:**
-- El reporte es de solo lectura. Para ejecutar fusiones: usar `/fusion`.
+- El reporte es de solo lectura. `/fusion` está en pausa (CLAUDE.md §8): los clusters se informan y no se ejecutan sin petición explícita.
 - Para crear constelaciones emergentes: el usuario confirma y Claude ejecuta.
 - Sin MCP disponible, los checks de similitud semántica son aproximados (basados en título y tags).
