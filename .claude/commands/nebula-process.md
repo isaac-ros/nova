@@ -64,7 +64,6 @@ constellations:
 created: [fecha actual]
 updated: [fecha actual]
 author: [si se puede inferir del contenido, sino: por_asignar]
-owner: por_asignar
 # campos adicionales según tipo
 ---
 ```

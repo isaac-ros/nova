@@ -48,7 +48,7 @@ health_thresholds:
   ORPHAN_ALERT_DAYS: 7
   STALE_DRAFT_DAYS: 30
   FUSION_THRESHOLD: 0.9
-  CONSTELLATION_MAX_STARS: 35
+  CONSTELLATION_MAX_TOKENS: 8000   # tamaño del archivo de constelación; reemplaza al máximo de estrellas
   CONSTELLATION_MIN_CLUSTER: 5
 
 # Tipos que se enriquecen con LLM durante /nebula-process

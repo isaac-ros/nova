@@ -36,8 +36,8 @@ Si la invocación fue sin argumento, pregunta cuáles aprobar: todas, una lista 
 
 Una estrella `activa` es fuente de verdad, así que valida lo mínimo antes de promoverla:
 
-- **Frontmatter obligatorio completo**: `type`, `fase`, `tags`, `cumulo`, `created`, `updated`, `author`, `owner`.
-- **`author` / `owner`**: si están en `por_asignar`, adviértelo. No bloquea la aprobación.
+- **Frontmatter obligatorio completo**: `type`, `fase`, `tags`, `cumulo`, `created`, `updated`, `author`. `owner` es opcional.
+- **`author`**: si está en `por_asignar`, adviértelo. No bloquea la aprobación.
 - **Constelación**: al menos una entrada en `constellations`, o el tag `sin-constelacion` (CLAUDE.md §5.2).
 - **Wikilinks del cuerpo**: que resuelvan a un archivo existente. Reporta los rotos.
 
@@ -73,7 +73,7 @@ Para las estrellas recién activadas, evalúa si alguna deja stale a otra estrel
    - [[estrella-2]] (tipo)
    Commit local: <hash corto> "[star] aprobar: ..."
    Candidatos a supernova (hacia arriba): [[destino]] — razón   (o: ninguno)
-   Advertencias: [author/owner en por_asignar: X · wikilinks rotos: Y]
+   Advertencias: [author en por_asignar: X · wikilinks rotos: Y]
 ```
 
 ---

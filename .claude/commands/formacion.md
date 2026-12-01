@@ -23,8 +23,8 @@ Si no hay ninguna, informa "No hay estrellas en formación pendientes" y detente
 
 Igual que el paso 3 de `/aprobar`, pero solo para reportar:
 
-- **Frontmatter obligatorio completo**: `type`, `fase`, `tags`, `cumulo`, `created`, `updated`, `author`, `owner`.
-- **`author` / `owner` en `por_asignar`**: adviértelo.
+- **Frontmatter obligatorio completo**: `type`, `fase`, `tags`, `cumulo`, `created`, `updated`, `author`. `owner` es opcional.
+- **`author` en `por_asignar`**: adviértelo.
 - **Constelación**: al menos una entrada en `constellations`, o tag `sin-constelacion`.
 - **Wikilinks del cuerpo**: que resuelvan a un archivo existente en `stars/`, `constellations/` o `archive/`. Reporta los rotos.
 
@@ -72,7 +72,7 @@ Después de la tabla:
 - ✅ Fundamentadas: N — listas para /aprobar
 - 🟡 Revisar: N — [[lista]]
 - 🔴 Posible error: N — [[lista]] · señales: <cuáles disparó cada una>
-- ⚠️ Advertencias de frontmatter: author/owner en por_asignar (N) · wikilinks rotos (N) · sin constelación (N)
+- ⚠️ Advertencias de frontmatter: author en por_asignar (N) · wikilinks rotos (N) · sin constelación (N)
 
 ## Recomendación
 - Aprobar directo: [[a]], [[b]], ...

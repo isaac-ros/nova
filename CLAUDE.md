@@ -64,7 +64,6 @@ cumulo: <nombre del cúmulo según nova.config.yaml>
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 author: Nombre_Apellido
-owner: Nombre_Apellido
 ---
 ```
 
@@ -72,10 +71,10 @@ Campos opcionales pero importantes:
 ```yaml
 constellations:
   - "[[Nombre_Constelacion]]"
-wormholes:
-  - target: "[[Estrella en otro cumulo]]"
-    reason: "Por qué esta conexión importa"
+owner: Nombre_Apellido   # solo si alguien distinto al author mantiene la estrella
 ```
+
+> `owner` dejó de ser obligatorio. En un vault personal casi siempre coincide con `author` o queda `por_asignar`, y exigirlo solo generaba advertencias sin valor. Úsalo cuando la estrella tenga un responsable distinto.
 
 ### Tipos válidos
 `concept`, `adr`, `query`, `code`, `endpoint`, `meeting`, `project`, `person`, `system`, `dataset`, `database`, `table`, `pipeline`, `dashboard_spec`, `brd`, `runbook`, `document`, `changelog`, `claude_conversation`
@@ -149,7 +148,7 @@ Cuando creas o modificas una estrella, aplica estas reglas:
 
 4. **Actualizar ambos lados**: Cuando agregas una estrella a una constelación, actualiza el campo `constellations` en el frontmatter de la estrella Y agrega el link en el archivo de la constelación.
 
-5. **Wormholes**: Son links cross-cúmulo de alta importancia. Solo se crean cuando la conexión es genuinamente crítica y no obvia. Siempre incluyen un `reason`.
+5. **Wormholes (en pausa)**: links cross-cúmulo con `reason`. Quedan en pausa mientras el vault tenga un solo cúmulo: no se crean ni se sugieren. Los existentes se respetan.
 
 6. **Impacto hacia arriba**: Cuando una nueva estrella contiene información que contradice, expande o precisa a una estrella destino existente (p. ej. una reunión con detalle operativo sobre un sistema ya documentado, un changelog que actualiza un estado, un ADR que reemplaza una decisión previa), marca esa estrella como **candidata a supernova** y repórtala al usuario junto con un diff descriptivo de qué cambió. El flujo por defecto es **reportar, no editar** — el usuario decide si invocar `/supernova`.
 
@@ -208,7 +207,9 @@ Cambios menores (typos, actualización de links) NO son supernova — no cambian
 | `activa → muriendo` | El `author` u `owner` decide deprecar |
 | `muriendo → muerta` | El `author` u `owner` archiva |
 | `muerta → activa` | Reactivación — requiere revisión completa |
-| `* → remanente` | Solo el comando `/fusion` |
+| `* → remanente` | Solo el comando `/fusion` (en pausa: ver nota) |
+
+> `/fusion` y las fases `muerta` y `remanente` siguen siendo válidas, pero quedan en pausa: en el uso real no se usaron. Una estrella que pierde vigencia se corrige con `/supernova` y conserva su historial (§7).
 
 **Nunca cambies `fase: activa` a `fase: formacion` sin razón técnica documentada.**
 **Nunca muevas archivos entre carpetas sin actualizar el frontmatter.**
@@ -235,8 +236,7 @@ Durante cualquier operación, reporta al usuario si detectas:
 - **Huérfanas**: Estrellas sin ningún link entrante ni saliente (después de `ORPHAN_ALERT_DAYS` días)
 - **Stale en formacion**: Estrellas en `formacion` desde hace más de `STALE_DRAFT_DAYS` días sin aprobarse
 - **Co-ocurrencia de tags**: Dos estrellas con 3+ tags en común y sin link entre sí → posible conexión faltante
-- **Constelación sobrepoblada**: Una constelación con más de `CONSTELLATION_MAX_STARS` estrellas → sugerir dividir
-- **Constelación vacía**: Una constelación con menos de 3 estrellas → sugerir fusionar con otra
+- **Constelación pesada**: Un archivo de constelación que pasa de `CONSTELLATION_MAX_TOKENS` tokens → sugerir sub-secciones o constelaciones hermanas. Se mide el costo de cargarla al contexto, no el número de estrellas.
 - **Posibles duplicados**: Estrellas con similitud semántica >= `FUSION_THRESHOLD` → candidatos a `/fusion`
 
 ---
@@ -251,7 +251,6 @@ cumulo: <nombre del cúmulo>
 fase: activa
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-maintainer: Nombre_Apellido
 ---
 
 # Nombre de la Constelación
@@ -272,7 +271,7 @@ Descripción del patrón de conocimiento que esta constelación representa.
 - Las constelaciones NO son carpetas. No muevas estrellas entre carpetas para organizarlas — agrega links en la constelación.
 - Una misma estrella puede pertenecer a múltiples constelaciones — esto es deseable.
 - La fuente de verdad de qué estrellas tiene una constelación es el archivo de la constelación. En caso de discrepancia con el frontmatter de la estrella, la constelación gana.
-- El `maintainer` es el `owner` de la estrella con mayor número de backlinks en el cluster.
+- No hay mínimo ni máximo de estrellas. Una constelación de proyecto con pocas estrellas es válida, y una con más de cien funciona si está organizada en sub-secciones.
 
 ---
 

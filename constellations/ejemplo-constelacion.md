@@ -4,7 +4,6 @@ cumulo: tu-cumulo
 fase: activa
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-maintainer: Nombre_Apellido
 ---
 
 # Nombre de la Constelación

@@ -42,9 +42,7 @@ Busca pares de estrellas con 3+ tags en común que no están conectadas entre s�
 
 ### Check 5: Constelaciones en mal estado
 
-**Sobrepobladas**: constelaciones con más de `CONSTELLATION_MAX_STARS` estrellas (ver `health_thresholds` en `nova.config.yaml`) → sugerir dividir.
-
-**Vacías o infrapobladas**: constelaciones con menos de 3 estrellas → sugerir fusionar con otra o eliminar.
+**Pesadas**: archivos de constelación de más de `CONSTELLATION_MAX_TOKENS` tokens (aprox. caracteres / 4; ver `health_thresholds` en `nova.config.yaml`) → sugerir sub-secciones o constelaciones hermanas. No hay mínimo ni máximo de estrellas.
 
 **Estrellas sin constelación**: estrellas `activa` que no aparecen en ninguna constelación y no tienen `constellations` en su frontmatter.
 
@@ -55,13 +53,10 @@ Detecta clusters de estrellas que comparten múltiples tags y no tienen constela
 Para cada cluster, propone:
 - Nombre sugerido de la constelación (inferido de los tags comunes)
 - Lista de estrellas candidatas
-- `maintainer` sugerido: el `owner` de la estrella con más backlinks en el cluster
 
-### Check 7: Wormholes sugeridos
+### Check 7: Wormholes (en pausa)
 
-Busca pares de estrellas de diferentes `cumulo` que se referencian entre sí pero no tienen `wormholes` documentados. (Cuando haya múltiples cúmulos activos.)
-
-Por ahora: busca estrellas de `stars/consultas/` que referencian a `stars/sistemas/` — estas conexiones son candidatas a wormholes.
+Solo aplica cuando haya más de un cúmulo activo (CLAUDE.md §5.5). Mientras tanto, omite este check.
 
 ### Check 8: Errores de transcripción (glosario)
 
@@ -100,18 +95,13 @@ No corrijas nada desde este check; solo reporta.
 - [[estrella-x]] ↔ [[estrella-y]] — 4 tags en común: tag1, tag2, tag3, tag4
 
 ## 🟡 Constelaciones en mal estado (X)
-- [[Mi_Constelacion]]: 38 estrellas → considerar dividir en dos constelaciones hermanas
-- [[Nombre]]: 2 estrellas → considerar fusionar con [[Otra]]
+- [[Mi_Constelacion]]: ~12k tokens → organizar en sub-secciones o constelaciones hermanas
 
 ## 🟢 Estrellas sin constelación (X)
 - [[estrella-sin-moc]] — tipo: query, tags: sql, reportes
 
 ## 🟢 Constelaciones emergentes sugeridas (X)
 - Sugerencia: "Nombre_Sugerido" — 6 estrellas candidatas: [[a]], [[b]]...
-  Maintainer sugerido: [[Nombre_Apellido]]
-
-## 🟢 Wormholes sugeridos (X)
-- [[query-ventas]] ↔ [[Sistema_ERP]] — conexión directa no documentada como wormhole
 
 ## 🟡 Errores de transcripción (X)
 - [[estrella]]: "Variante" → Correcto (auto)
