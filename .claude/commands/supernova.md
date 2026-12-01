@@ -1,6 +1,6 @@
 # /supernova
 
-Re-enriquece una estrella `activa` que fue modificada significativamente. **Aplica a cualquier tipo de estrella** — no solo a código.
+Re-enriquece una estrella `activa` cuando aparece evidencia posterior que contradice, precisa o reemplaza lo que afirma (CLAUDE.md §7). **Aplica a cualquier tipo de estrella**, no solo a código.
 
 ## Uso
 
@@ -8,7 +8,10 @@ Re-enriquece una estrella `activa` que fue modificada significativamente. **Apli
 /supernova [path o título de la estrella]
 ```
 
-Si no se especifica una estrella, busca en `stars/` estrellas `activa` cuyo `updated` sea más reciente que la fecha de su último re-enriquecimiento (inferido del historial).
+Si no se especifica una estrella, busca candidatas por vigencia:
+- Estrellas técnicas cuyo repo anclado (`repo`, `ruta`) tiene commits posteriores a `commit` (`git -C <repo> log --oneline <commit>..HEAD -- <ruta>`, solo lectura).
+- Estrellas cuyo `verificado` es anterior a una reunión, changelog o ADR que las enlaza.
+- Hallazgos confirmados de la última auditoría de conocimiento (`/auditoria-conocimiento`).
 
 ## Instrucciones
 
@@ -37,9 +40,14 @@ Señales adicionales por ruta:
 Un cambio es **menor** si: solo se corrigieron typos, se mejoró redacción, o se actualizó un link o tag.
 → Actualiza `updated` en el frontmatter, **no cambies `fase`**, y confirma al usuario. (No continúes a los pasos 3–5.)
 
+### 2b. Confirmar la evidencia
+
+Antes de editar, cita la afirmación actual (ruta y línea) y la evidencia nueva (ruta y línea, con fecha). Si la evidencia nueva es más débil que la fuente original según la jerarquía de CLAUDE.md §15, o si solo difiere en alcance, periodo o nivel de detalle, no es supernova: repórtalo y detente.
+
 ### 3. Re-enriquecimiento (cambios significativos)
 
 **Ruta técnica (`query` / `code` / `endpoint`):**
+- Si la estrella tiene ancla (`repo`, `ruta`), lee el código del repo en su versión actual; no copies el código a la estrella. Actualiza `commit`.
 - Extrae tablas, dependencias, imports y servicios actualizados.
 - Regenera el `summary` con **exactamente 2 oraciones** (qué hace + qué toca/usa).
 - Actualiza los campos específicos del tipo (`database`/`tablas`, `lenguaje`, `method`/`url`/`servicio`).
@@ -55,9 +63,11 @@ Un cambio es **menor** si: solo se corrigieron typos, se mejoró redacción, o s
 - Actualiza `tags` para reflejar los temas nuevos.
 - **No reescribas lo que no cambió.** Agrega o actualiza solo las secciones afectadas (p. ej. una sub-sección fechada con la fuente del cambio).
 
+En **ambas rutas**, agrega una línea en `## Historial` por cada afirmación que cambió: `YYYY-MM-DD`: antes "...", ahora "...". Evidencia: ... Así queda registrado cómo cambió la verdad.
+
 En **ambas rutas**, actualiza el frontmatter:
 - `dependencies` / `constellations`: agrega los wikilinks nuevos detectados.
-- `updated`: fecha actual.
+- `updated` y `verificado`: fecha actual.
 - `fase`: `activa` → `formacion`.
 
 ### 4. Verificar links
@@ -108,6 +118,6 @@ En estos casos: **NO** muevas el archivo al inbox. Deja el archivo donde está c
 **Notas:**
 - Aplica a **cualquier tipo** de estrella. La diferencia entre rutas es solo qué se re-enriquece (metadata técnica vs. contenido/resumen narrativo).
 - La fase regresa a `formacion` automáticamente en cambios significativos. El usuario aprueba explícitamente.
-- No hay supernova automática — siempre es invocado explícitamente por el usuario o como parte de otro comando.
+- No hay supernova automática: siempre la invoca el usuario o otro comando. Un hallazgo de auditoría solo se aplica si el verificador lo confirmó.
 - Para re-aprobar: cambiar `fase: formacion` → `fase: activa` en el frontmatter.
 - Cambios menores (typos, links, tags) no son supernova: solo actualizan `updated`.

@@ -16,11 +16,17 @@ tablas:
 dependencies:
   - "[[]]"
 summary: ""
+repo: ""          # ruta local del repo donde vive el código (vacío si el código solo vive en esta estrella)
+ruta: ""          # archivo dentro del repo
+commit: ""        # hash leído al crear o verificar la estrella
+verificado: YYYY-MM-DD   # última vez que se confirmó contra la fuente
 ---
 
 # Nombre del Query
 
 ## Query
+
+> Si el SQL vive en un repo, no lo copies: apunta a `repo`, `ruta` y `commit` y deja aquí solo el porqué. Si no tiene repo, esta estrella es la fuente.
 
 ```sql
 -- Descripción breve del propósito
@@ -44,6 +50,8 @@ WHERE
 - Precauciones o limitaciones conocidas
 - Rendimiento estimado / ventana de datos
 
-## Historial de cambios
+## Historial
 
-- `YYYY-MM-DD` — [autor] — descripción del cambio
+Una línea por cada cambio de verdad (no por typos): qué decía, qué dice ahora y la evidencia del cambio.
+
+- `YYYY-MM-DD`: antes "...", ahora "...". Evidencia: [[changelog-o-reunion]] / commit `abc1234` / ruta:línea

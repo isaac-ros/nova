@@ -14,6 +14,8 @@ Este archivo define cómo Claude Code debe procesar, clasificar, enriquecer y ma
 6. **Transparencia de fases.** Nunca trates una estrella `muriendo` como verdad vigente. Siempre indica su estado al usuario.
 7. **Un lado del link, el otro calculado.** Si A depende de B, A declara `dependencies: [[B]]`. El link de regreso (B ← A) lo calcula el índice (MCP) o Obsidian; no se escribe a mano. Las constelaciones sí se actualizan en ambos lados (§5.4).
 8. **Gravedad bidireccional del conocimiento.** Al crear o modificar una estrella, identifica qué estrellas `activa` relacionadas podrían volverse stale con el nuevo conocimiento y reporta candidatos a supernova. No basta con agregar el backlink — hay que cerrar el ciclo hacia arriba para evitar deriva silenciosa.
+9. **Evidencia antes que afirmación.** Toda cifra, regla de negocio, decisión, nombre de objeto o rol lleva su fuente. Lo que no tenga fuente se escribe como supuesto ("por confirmar"). Ver §15.
+10. **La verdad cambia y se registra.** Cuando una afirmación cambia, la estrella conserva qué decía, qué dice ahora y la evidencia del cambio (sección `## Historial`). Una estrella vigente es una estrella verificada contra su fuente con fecha (`verificado`).
 
 ---
 
@@ -76,6 +78,7 @@ Campos opcionales pero importantes:
 constellations:
   - "[[Nombre_Constelacion]]"
 owner: Nombre_Apellido   # solo si alguien distinto al author mantiene la estrella
+verificado: YYYY-MM-DD   # última vez que el contenido se confirmó contra su fuente (§15)
 ```
 
 > `owner` dejó de ser obligatorio. En un vault personal casi siempre coincide con `author` o queda `por_asignar`, y exigirlo solo generaba advertencias sin valor. Úsalo cuando la estrella tenga un responsable distinto.
@@ -103,6 +106,15 @@ dependencies:
   - "[[servicio_x]]"
 summary: "Qué hace este código + qué usa. Máx 2 oraciones."
 ```
+
+**Ancla al repo (`code`, `query`, `pipeline`):**
+```yaml
+repo: ruta/local/del/repo
+ruta: carpeta/archivo.sql
+commit: abc1234   # hash leído al crear o verificar la estrella
+```
+
+Si el código vive en un repo, la estrella **no lo copia**: guarda el ancla y documenta lo que el código no dice (porqué, decisiones, hallazgos, cómo se valida). El "qué hace" se lee del código en el commit indicado. Copiar el código fue la principal fuente de obsolescencia en el uso real: las estrellas técnicas se quedaban con versiones anteriores del repo. Si el código no tiene repo, la estrella es la fuente y el ancla queda vacía.
 
 **`endpoint`:**
 ```yaml
@@ -176,6 +188,12 @@ Para `query`, `code`, `endpoint`:
    - Ejemplo: "Script que carga el catálogo de productos desde el archivo CSV fuente. Lee `productos_raw.csv` y escribe en la tabla `dim_producto` del warehouse."
    - Evitar: resúmenes vagos, más de 2 oraciones, información redundante con el título
 
+### Paso 2b: Fuente y vigencia (todos los tipos)
+- Cada cifra, regla, decisión, nombre de objeto o rol lleva su fuente en el texto: ruta y línea, reunión con fecha, commit o ADR.
+- Lo que no tenga fuente se escribe como "por confirmar" y no como hecho.
+- Para tipos técnicos con repo: llena `repo`, `ruta` y `commit` y no copies el código.
+- Llena `verificado` con la fecha en que confirmaste el contenido contra su fuente.
+
 ### Paso 3: Estructura del archivo
 - Aplica el template del tipo correspondiente (ver `templates/`)
 - Escribe el frontmatter completo
@@ -191,12 +209,15 @@ Para `query`, `code`, `endpoint`:
 
 ## 7. Supernova (Re-enriquecimiento)
 
-Cuando una estrella `activa` se modifica significativamente:
+La supernova se dispara por **evidencia**: aparece algo posterior a `verificado` que contradice, precisa o reemplaza una afirmación de una estrella `activa`. Fuentes típicas: un commit nuevo en el repo anclado, una reunión, un changelog, un ADR o el hallazgo verificado de una auditoría (§15).
 
-1. Su `fase` regresa automáticamente a `formacion`
-2. Si es tipo técnico, re-ejecuta el enriquecimiento (summary + dependencies)
-3. Regenera los embeddings (vía `index_star` del MCP si está disponible)
-4. Solo envía a `inbox/` si hay conflictos que no puedes resolver: dependencias ambiguas, cambios que afectan múltiples estrellas conectadas
+1. Antes de editar, confirma la discrepancia: cita la afirmación de la estrella y la evidencia nueva (ruta y línea). Si la evidencia es más débil que la fuente original (§15), reporta y no edites.
+2. Su `fase` regresa a `formacion`.
+3. Corrige solo lo afectado y agrega una línea en `## Historial`: fecha, qué decía, qué dice ahora y la evidencia.
+4. Si es tipo técnico, re-ejecuta el enriquecimiento (summary + dependencies) leyendo el código en el repo anclado, y actualiza `commit`.
+5. Actualiza `verificado` y `updated`.
+6. Regenera los embeddings (vía `index_star` del MCP si está disponible).
+7. Solo envía a `inbox/` si hay conflictos que no puedes resolver: dependencias ambiguas, cambios que afectan múltiples estrellas conectadas
 
 Cambios menores (typos, actualización de links) NO son supernova — no cambian `fase`.
 
@@ -242,6 +263,9 @@ Durante cualquier operación, reporta al usuario si detectas:
 - **Co-ocurrencia de tags**: Dos estrellas con 3+ tags en común y sin link entre sí → posible conexión faltante
 - **Constelación pesada**: Un archivo de constelación que pasa de `CONSTELLATION_MAX_TOKENS` tokens → sugerir sub-secciones o constelaciones hermanas. Se mide el costo de cargarla al contexto, no el número de estrellas.
 - **Posibles duplicados**: Estrellas con similitud semántica >= `FUSION_THRESHOLD` → candidatos a `/fusion`
+- **Vigencia vencida**: Estrella técnica cuyo repo anclado tiene commits en `ruta` posteriores a `commit`, o estrella cuyo `verificado` es más viejo que una reunión, changelog o ADR que la enlaza → candidata a supernova
+- **Sin verificar**: Estrella `activa` sin `verificado` o con `verificado` de hace más de `VIGENCIA_DAYS` días
+- **Reunión sin destino**: Reunión `activa` que no enlaza ninguna estrella de conocimiento ni dice explícitamente que no hubo nada que aterrizar
 
 ---
 
@@ -301,7 +325,11 @@ Flujo recomendado para buscar conocimiento:
 [fix] corrección de links rotos, frontmatter incorrecto, etc.
 [fusion] resultado de fusión de estrellas
 [big-bang] ingesta masiva desde fuente externa
+[audit] resultados de una auditoría de conocimiento
+[rules] cambios en reglas, comandos o templates del sistema
 ```
+
+El mensaje explica **por qué** se hizo el cambio, no solo qué cambió.
 
 ---
 
@@ -329,6 +357,41 @@ Solo las que se quedan en el disco del usuario: `git add`, `git commit`, `git st
 - Las sesiones inician con un reporte de estado local vía el hook `SessionStart` (`.claude/hooks/vault-status.sh`): cuántas estrellas están en formación y cuántos cambios hay sin commitear. El hook es de solo lectura y no toca la red.
 - Convención de commits: ver §13. El commit se hace por lotes cuando el usuario lo pide. Claude no commitea por su cuenta.
 - Para versionar, Claude agrupa el backlog en lotes con sentido (por ejemplo: reuniones con sus originales, estrellas de un proyecto, cambios de reglas) y explica en el mensaje por qué se hizo el cambio. Muestra siempre la lista exacta de archivos y confirma antes de commitear. Nunca `git add -A` a ciegas: barrería `.obsidian/`, `.claude/worktrees/`, borrados y otro ruido no relacionado.
+
+---
+
+## 15. Evidencia, Vigencia y Auditoría
+
+### Jerarquía de evidencia
+Cuando dos fuentes dicen cosas distintas, gana la de mayor rango:
+
+1. **Primaria**: artefacto verificable (código o SQL en un repo, documento oficial, ley, resultado registrado).
+2. **ADR o changelog** del vault.
+3. **Reunión con transcript** archivado.
+4. **Resumen de reunión** sin transcript.
+5. **Memoria del agente** (notas de sesiones anteriores).
+6. **Inferencia** (deducción sin fuente directa).
+
+Que una estrella cite una reunión no prueba la afirmación: hay que verificar que la reunión lo diga.
+
+### Clases de afirmación
+Una auditoría clasifica cada afirmación verificable (cifra, regla, nombre de objeto, decisión, rol, fecha, estado) en una clase:
+
+| Clase | Criterio |
+|---|---|
+| `primaria` | Respaldada por un artefacto verificable |
+| `reunion` | Respaldada por lo dicho en una reunión |
+| `inferida` | Deducida, sin fuente directa encontrada |
+| `supuesto` | Sin fuente, o marcada como supuesto o "por confirmar" |
+| `contradicha` | Otra fuente dice otra cosa hoy; se citan ambas |
+| `obsoleta` | Fue cierta, pero hay evidencia posterior con fecha que la cambió |
+| `plan` | Intención o paso futuro; se indica si se ejecutó o se abandonó |
+
+### Verificación antes de corregir
+Ningún hallazgo de un agente se aplica a una estrella sin pasar por un verificador adversarial que intente refutarlo (diferencia de alcance, de periodo o de nivel de detalle; fuente contraria más vieja; lectura equivocada). En el uso real el verificador descartó 1 de cada 4 hallazgos.
+
+### Auditoría periódica
+`/auditoria-conocimiento` repite la clasificación por dominio (cada trimestre o al cerrar un proyecto) y compara contra la auditoría anterior. Metas de referencia: menos de 5% de afirmaciones inferidas sin fuente y menos de 3% obsoletas.
 
 ---
 

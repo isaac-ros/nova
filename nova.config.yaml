@@ -50,6 +50,7 @@ health_thresholds:
   FUSION_THRESHOLD: 0.9
   CONSTELLATION_MAX_TOKENS: 8000   # tamaño del archivo de constelación; reemplaza al máximo de estrellas
   CONSTELLATION_MIN_CLUSTER: 5
+  VIGENCIA_DAYS: 90        # estrella activa sin verificar en este plazo: alerta de vigencia
 
 # Tipos que se enriquecen con LLM durante /nebula-process
 llm_enrichment_types:

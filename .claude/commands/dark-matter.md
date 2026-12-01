@@ -67,6 +67,16 @@ Si existe `glosario.md` en la raíz, busca en `stars/` y `constellations/` los e
 
 No corrijas nada desde este check; solo reporta.
 
+### Check 9: Vigencia
+
+- **Técnicas con ancla**: para cada estrella con `repo` y `ruta`, revisa si hay commits posteriores a `commit` en esa ruta (`git -C <repo> log --oneline <commit>..HEAD -- <ruta>`, solo lectura). Si los hay, es candidata a supernova.
+- **Evidencia posterior**: estrellas cuyo `verificado` es anterior a una reunión, changelog o ADR que las enlaza.
+- **Sin verificar**: estrellas `activa` sin `verificado` o con `verificado` de hace más de `VIGENCIA_DAYS` días.
+
+### Check 10: Reuniones sin destino
+
+Reuniones `activa` que no enlazan ninguna estrella de conocimiento (todo lo que no sea `meeting`, `person`, `changelog` o `claude_conversation`) y no dicen explícitamente que no hubo nada que aterrizar. Son conocimiento que se quedó en la reunión.
+
 ---
 
 ## Formato del reporte
@@ -102,6 +112,13 @@ No corrijas nada desde este check; solo reporta.
 
 ## 🟢 Constelaciones emergentes sugeridas (X)
 - Sugerencia: "Nombre_Sugerido" — 6 estrellas candidatas: [[a]], [[b]]...
+
+## 🟡 Vigencia (X)
+- [[estrella-tecnica]]: 3 commits en `ruta` desde `abc1234` → /supernova
+- [[estrella]]: verificado 2026-01-10, enlazada por [[reunion-2026-03-02]] → revisar
+
+## 🟡 Reuniones sin destino (X)
+- [[reunion-2026-03-02]]: no enlaza estrellas de conocimiento
 
 ## 🟡 Errores de transcripción (X)
 - [[estrella]]: "Variante" → Correcto (auto)
